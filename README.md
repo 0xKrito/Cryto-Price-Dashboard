@@ -1,4 +1,6 @@
-# Crypto Wallpaper / 加密货币壁纸
+# Cryto-Price-Dashboard / 加密货币价格看板
+
+https://private-user-images.githubusercontent.com/127674206/517684262-fc4733d1-013d-45bb-91fa-761ecdbc8be2.mp4
 
 [English](#english) | [中文](#chinese)
 
@@ -107,4 +109,5 @@ const config = {
 - JavaScript (ES6+, WebSocket, Fetch API)
 - [Binance WebSocket API](https://developers.binance.com/docs/zh-CN/derivatives/usds-margined-futures/websocket-api-general-info)
 - [LI.FI API](https://docs.li.fi/zh-hans-api-reference/)
+
 - Antigravity
