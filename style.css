@@ -1,0 +1,175 @@
+/* 全局样式 */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Roboto', sans-serif;
+    background-color: #121212;
+    /* 深色背景作为默认，实际会被壁纸覆盖或融合 */
+    color: #ffffff;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    /* 防止滚动条 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 背景容器 (可选，如果需要独立的背景图) */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(45deg, #1a1a2e, #16213e);
+    /* 默认渐变背景 */
+}
+
+/* 主容器 - Grid 布局 */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 90%;
+    max-width: 1600px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 玻璃拟态卡片 */
+.crypto-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    height: 180px;
+    /* 固定高度，保持整齐 */
+}
+
+.crypto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* 头部：Logo 和 名称 */
+.card-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.crypto-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    margin-right: 15px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.crypto-logo-placeholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    color: #fff;
+}
+
+.crypto-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 价格区域 */
+.crypto-price-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+    /* 防止溢出 */
+}
+
+.crypto-price {
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    /* 初始字体大小，JS会动态调整 */
+    font-size: 2.5rem;
+}
+
+/* 涨跌幅 */
+.crypto-change {
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.change-up {
+    color: #4caf50;
+    /* 绿色 */
+}
+
+.change-down {
+    color: #ff5252;
+    /* 红色 */
+}
+
+.change-icon {
+    margin-right: 5px;
+}
+
+/* 加载状态 */
+.loading {
+    text-align: center;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* 上次更新时间 */
+#last-updated {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: 'Inter', sans-serif;
+    z-index: 10;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    /* 鼠标变成手型 */
+    transition: color 0.3s ease;
+}
+
+#last-updated:hover {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+}
